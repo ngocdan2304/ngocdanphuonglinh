@@ -653,6 +653,11 @@
                         body: JSON.stringify({ name, message })
                     });
                     const data = await res.json().catch(() => ({}));
+                    // Bị chống spam chặn (gửi trùng / gửi quá nhanh): hiện đúng thông báo từ server
+                    if ((res.status === 409 || res.status === 429) && data.error) {
+                        statusText.textContent = data.error;
+                        return;
+                    }
                     if (!res.ok) throw new Error(data.error || "HTTP " + res.status);
 
                     statusText.textContent = "Cảm ơn bạn đã gửi lời chúc! ❤️";
