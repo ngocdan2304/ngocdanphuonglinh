@@ -34,7 +34,9 @@
     <link href="css/snow.css" rel="stylesheet">
 
     <style>
-        .album-section { padding: 100px 0; margin: 90px 0; background-attachment: fixed; }
+        /* gallery.js tự bù vị trí cuộn khi album phía trên tải thêm ảnh -> tắt scroll anchoring của trình duyệt để không bù 2 lần */
+        body { overflow-anchor: none; }
+        .album-section { padding: 100px 0; background-attachment: fixed; }
         /* Justified rows: chiều cao mỗi hàng do js/gallery.js tính */
         .album-row { display: flex; }
         .album-row:last-child { margin-bottom: 0 !important; }
@@ -79,17 +81,15 @@
         <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
             <div class="navbar-nav ml-auto py-0">
                 <a href="index.html" class="nav-item nav-link">Home</a>
-                <a href="index.html#about" class="nav-item nav-link">About</a>
-                <a href="index.html#story" class="nav-item nav-link">Story</a>
-                <a href="gallery.html" class="nav-item nav-link active">Gallery</a>
+                <a href="#album-cuoi" class="nav-item nav-link">Ảnh Cưới</a>
+                <a href="#album-dam-hoi" class="nav-item nav-link">Đám Hỏi</a>
             </div>
             <a href="index.html" class="navbar-brand mx-5 d-none d-lg-block">
                 <h1 class="font-secondary text-white mb-n2">Dân <span class="text-primary">&</span> Linh</h1>
             </a>
             <div class="navbar-nav mr-auto py-0">
-                <a href="index.html#event" class="nav-item nav-link">Event</a>
-                <a href="index.html#wish" class="nav-item nav-link">Wish</a>
-                <a href="index.html#gift" class="nav-item nav-link">Gift</a>
+                <a href="#album-dam-cuoi-14-09" class="nav-item nav-link">Đám Cưới 14/09</a>
+                <a href="#album-dam-cuoi-21-09" class="nav-item nav-link">Đám Cưới 21/09</a>
             </div>
         </div>
     </nav>
@@ -97,7 +97,7 @@
 
 
     <!-- Carousel Start -->
-    <div class="container-fluid p-0 mb-5 pb-5" id="home">
+    <div class="container-fluid p-0" id="home">
         <div id="header-carousel" class="carousel slide carousel-fade" data-ride="carousel">
             <div class="carousel-inner">
                 <div class="carousel-item position-relative active banner-item">
@@ -205,7 +205,7 @@
     <!-- Albums End -->
 
     <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-white py-5" id="contact" style="margin-top: 90px;">
+    <div class="container-fluid bg-dark text-white py-5" id="contact">
         <div class="container text-center">
             <div class="section-title position-relative text-center mb-0">
                 <h1 class="font-secondary display-3 text-white">Thank You</h1>

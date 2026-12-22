@@ -440,15 +440,10 @@
                         </form>
                     </div>
                 </div>
-                <div class="col-lg-6 hide" id="section-message">
-                    <div class="h-100" style="position: relative;">
-                        <div class="bg-secondary box-message">
-                            <div class="list-message h-100">
-                                <ul id="messageList"></ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            </div>
+            <!-- Danh sách lời chúc: xếp masonry 3 cột (2 cột tablet, 1 cột mobile), mới nhất lên đầu -->
+            <div class="hide" id="section-message">
+                <div id="messageList" class="wish-grid"></div>
             </div>
         </div>
     </div>
@@ -553,90 +548,127 @@
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
     <script>
-        console.log("do")
-        const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-        script.onload = () => {
-            console.log("do")
-            // Supabase script loaded successfully
-            const supabaseUrl = 'https://aylxuyuvdkgonyiqfvdu.supabase.co'; // Replace with your Supabase project URL
-            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5bHh1eXV2ZGtnb255aXFmdmR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMxODI5NTcsImV4cCI6MjA2ODc1ODk1N30.y7elVB8kgHT6lbbsmJqjZwe_ZHL9MpGtzh_vEdV65Tk'; // Replace with your Supabase anon key
+        // Lời chúc: API trên Cloudflare Worker + D1 (code trong thư mục worker/)
+        // Giá trị lấy từ biến môi trường WISH_API_URL lúc build (xem build.mjs / .env.example)
+        const WISH_API_URL = "{{WISH_API_URL}}";
 
-            // Initialize Supabase client
-            const { createClient } = window.supabase;
-            const supabase = createClient(supabaseUrl, supabaseKey);
+        (function () {
+            const messageForm = document.getElementById("messageForm");
+            const nameInput = document.getElementById("nameInput");
+            const messageInput = document.getElementById("messageInput");
+            const messageList = document.getElementById("messageList");
+            const statusText = document.getElementById("statusText");
+            const btnSubmit = document.getElementById("btnSubmit");
+            const sectionMessage = document.getElementById("section-message");
+            const api = WISH_API_URL.replace(/\/+$/, "") + "/messages";
 
-            // DOM elements
-            const messageForm = document.getElementById('messageForm');
-            const nameInput = document.getElementById('nameInput');
-            const messageInput = document.getElementById('messageInput');
-            const messageList = document.getElementById('messageList');
-            const statusText = document.getElementById('statusText');
+            let cards = [];        // thẻ lời chúc, mới nhất trước
+            let columnCount = 0;
 
-            // Fetch messages from Supabase
-            async function fetchMessages() {
-                try {
-                    const { data: messages, error } = await supabase
-                        .from('messages')
-                        .select('*')
-                        .order('created_at', { ascending: false });
+            const getColumnCount = () => window.innerWidth >= 992 ? 3 : window.innerWidth >= 768 ? 2 : 1;
 
-                    console.log({ messages, error })
-                    if (error) throw error;
-
-                    messageList.innerHTML = ''; // Clear list
-
-                    messages.forEach(msg => {
-                        if (msg?.message) {
-                            const li = document.createElement('li');
-                            li.innerHTML = `<div class="from"><b>${(msg.from || "Ẩn danh")}:</b></div>` + `<div class="message">${msg.message}</div>`;
-                            messageList.appendChild(li);
-                        }
-                    });
-
-                    document.getElementById("section-message").classList.toggle("hide", !messages?.length);
-                } catch (error) {
-                    console.error('Error fetching messages:', error);
-                    alert('Error fetching messages. Please try again later.');
-                    document.getElementById("section-message").classList.add("hide");
-                }
+            function formatDate(value) {
+                const d = new Date(value);
+                return isNaN(d) ? "" : d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
             }
 
-            // Send a new message to Supabase
-            async function sendMessage(message, from) {
-                try {
-                    const { error } = await supabase
-                        .from('messages')
-                        .insert([{ message, from }]);
-
-                    if (error) throw error;
-
-                    statusText.textContent = 'Message sent successfully!';
-                    messageInput.value = ''; // Clear input
-                    nameInput.value = ''; // Clear input
-                    fetchMessages(); // Refresh list
-                } catch (error) {
-                    statusText.textContent = 'Error sending message: ' + error.message;
-                    console.error('Error sending message:', error);
-                    messageInput.value = ''; // Clear input
-                    nameInput.value = ''; // Clear input
-                }
+            // Hiển thị bằng textContent (không dùng innerHTML) để lời chúc không chèn được HTML/script
+            function createCard(m) {
+                const card = document.createElement("div");
+                const from = document.createElement("div");
+                const text = document.createElement("div");
+                const date = document.createElement("div");
+                card.className = "wish-card";
+                from.className = "from text-primary";
+                from.textContent = m.name || "Ẩn danh";
+                text.className = "message";
+                text.textContent = m.message;
+                date.className = "date";
+                date.textContent = formatDate(m.created_at);
+                card.append(from, text);
+                if (date.textContent) card.appendChild(date);
+                return card;
             }
 
-            // Event listener for form submission
-            messageForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const message = messageInput.value.trim();
-                const from = nameInput.value.trim();
-                if (message) {
-                    sendMessage(message, from);
-                }
+            // Masonry: lần lượt đặt từng thẻ (theo thứ tự mới nhất) vào cột đang thấp nhất
+            // -> đọc từ trái sang phải, trên xuống dưới vẫn là mới nhất trước, các cột cao xấp xỉ nhau
+            function layoutCards() {
+                columnCount = getColumnCount();
+                const cols = Array.from({ length: columnCount }, () => {
+                    const col = document.createElement("div");
+                    col.className = "wish-col";
+                    return col;
+                });
+                messageList.replaceChildren(...cols);
+                cards.forEach(card => {
+                    const shortest = cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a));
+                    shortest.appendChild(card);
+                });
+            }
+
+            function renderMessages(messages) {
+                cards = messages
+                    .filter(m => m && m.message)
+                    .sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0) || b.id - a.id)
+                    .map(createCard);
+                sectionMessage.classList.toggle("hide", !cards.length);
+                layoutCards();     // phải hiện section trước để đo được chiều cao cột
+            }
+
+            // Đổi số cột khi đổi kích thước màn hình
+            let resizeTimer;
+            window.addEventListener("resize", () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (cards.length && getColumnCount() !== columnCount) layoutCards();
+                }, 150);
             });
 
-            // Fetch messages on page load
+            async function fetchMessages() {
+                try {
+                    const res = await fetch(api);
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    renderMessages(await res.json());
+                } catch (error) {
+                    // Lỗi tải danh sách: chỉ ẩn khung lời chúc, không làm phiền khách
+                    console.error("Error fetching messages:", error);
+                    sectionMessage.classList.add("hide");
+                }
+            }
+
+            async function sendMessage(name, message) {
+                btnSubmit.disabled = true;
+                statusText.textContent = "Đang gửi...";
+                try {
+                    const res = await fetch(api, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name, message })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(data.error || "HTTP " + res.status);
+
+                    statusText.textContent = "Cảm ơn bạn đã gửi lời chúc! ❤️";
+                    messageInput.value = "";
+                    nameInput.value = "";
+                    fetchMessages();
+                } catch (error) {
+                    // Giữ nguyên nội dung đã nhập để khách gửi lại
+                    console.error("Error sending message:", error);
+                    statusText.textContent = "Gửi lời chúc chưa được, bạn thử lại sau nhé.";
+                } finally {
+                    btnSubmit.disabled = false;
+                }
+            }
+
+            messageForm.addEventListener("submit", e => {
+                e.preventDefault();
+                const message = messageInput.value.trim();
+                if (message) sendMessage(nameInput.value.trim(), message);
+            });
+
             fetchMessages();
-        };
-        document.head.appendChild(script);
+        })();
     </script>
 </body>
 
