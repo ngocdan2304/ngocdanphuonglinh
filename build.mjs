@@ -21,6 +21,9 @@ if (fs.existsSync(envFile)) {
     }
 }
 
+// Bỏ khoảng trắng / xuống dòng thừa (hay bị dính khi dán giá trị vào Render)
+VARS.forEach(v => { if (process.env[v] !== undefined) process.env[v] = process.env[v].trim(); });
+
 const missing = VARS.filter(v => !process.env[v]);
 if (missing.length) {
     console.error(`Thiếu biến môi trường: ${missing.join(", ")} (đặt trong .env hoặc Render > Environment)`);
