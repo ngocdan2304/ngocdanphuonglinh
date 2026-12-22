@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Dân & Linh</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Ngọc Dân & Phương Linh" name="keywords">
+    <meta content="We're getting married" name="description">
+    <meta property="og:title" content="Ngọc Dân & Phương Linh">
+    <meta property="og:description" content="We're getting married">
+    <meta property="og:image" content="img/carousel-2.jpg">
+    <meta property="twitter:title" content="Ngọc Dân & Phương Linh">
+    <meta property="twitter:description" content="We're getting married">
+    <meta property="twitter:image" content="img/carousel-2.jpg">
+
+    <!-- Favicon -->
+    <link href="img/favicon.svg" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/snow.css" rel="stylesheet">
+
+    <style>
+        .album-section { padding: 100px 0; margin: 90px 0; background-attachment: fixed; }
+        /* Justified rows: chiều cao mỗi hàng do js/gallery.js tính */
+        .album-row { display: flex; }
+        .album-row:last-child { margin-bottom: 0 !important; }
+        .album-item {
+            position: relative; display: block; min-width: 0; height: 100%;
+            overflow: hidden; border-radius: 4px; cursor: zoom-in; background: rgba(255, 255, 255, .08);
+        }
+        .album-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+        .album-item:hover img { transform: scale(1.08); }
+        .album-zoom {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            background: rgba(0, 0, 0, .35); color: #fff; font-size: 28px; opacity: 0; transition: opacity .3s;
+        }
+        .album-item:hover .album-zoom { opacity: 1; }
+        @media (max-width: 767.98px) {
+            .album-section { padding: 70px 0; background-attachment: scroll; }
+            .album-container { padding-left: 8px; padding-right: 8px; }
+            .album-item { border-radius: 3px; }
+        }
+
+        /* Lightbox trên mobile / màn hình cảm ứng: arrow luôn hiện, nhỏ hơn, sát viền */
+        @media (max-width: 991.98px), (hover: none) {
+            .lb-nav a.lb-prev, .lb-nav a.lb-next {
+                opacity: .9 !important; width: 50%;
+                background-size: 22px auto;
+                filter: drop-shadow(0 0 3px rgba(0, 0, 0, .6));
+            }
+            .lb-nav a.lb-prev { background-position: left 4px center; }
+            .lb-nav a.lb-next { background-position: right 4px center; }
+        }
+    </style>
+</head>
+
+    <!-- Navbar Start -->
+    <nav class="navbar fixed-top shadow-sm navbar-expand-lg bg-dark navbar-dark py-3 py-lg-0 px-lg-5">
+        <a href="index.html" class="navbar-brand d-block d-lg-none">
+            <h1 class="font-secondary text-white mb-n2">Dân <span class="text-primary">&</span> Linh</h1>
+        </a>
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+            <div class="navbar-nav ml-auto py-0">
+                <a href="index.html" class="nav-item nav-link">Home</a>
+                <a href="index.html#about" class="nav-item nav-link">About</a>
+                <a href="index.html#story" class="nav-item nav-link">Story</a>
+                <a href="gallery.html" class="nav-item nav-link active">Gallery</a>
+            </div>
+            <a href="index.html" class="navbar-brand mx-5 d-none d-lg-block">
+                <h1 class="font-secondary text-white mb-n2">Dân <span class="text-primary">&</span> Linh</h1>
+            </a>
+            <div class="navbar-nav mr-auto py-0">
+                <a href="index.html#event" class="nav-item nav-link">Event</a>
+                <a href="index.html#wish" class="nav-item nav-link">Wish</a>
+                <a href="index.html#gift" class="nav-item nav-link">Gift</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 mb-5 pb-5" id="home">
+        <div id="header-carousel" class="carousel slide carousel-fade" data-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item position-relative active banner-item">
+                    <img class="position-absolute w-100 h-100" src="img/carousel-1.jpg" style="object-fit: cover;">
+                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                        <div class="p-3" style="max-width: 900px; width: 50%;">
+                            <h1 class="display-1 font-secondary text-white mt-n3 mb-md-4" style="text-align: left;">
+                                Ngọc Dân</h1>
+                            <div class="display-2 font-secondary text-white mt-n3 mb-md-4">&</div>
+                            <div class="display-1 font-secondary text-white mt-n3 mb-md-4" style="text-align: right;">
+                                Phương Linh</div>
+                            <div class="d-inline-block border-top border-bottom border-light py-3 px-4">
+                                <h3 class="text-uppercase font-weight-normal text-white m-0"
+                                    style="letter-spacing: 2px;">We're getting married</h3>
+                            </div>
+                            <button type="button" class="btn-play mx-auto" data-toggle="modal"
+                                data-src="https://youtu.be/oGiKTQMrqCc?si=vXJQqgdTiGQ8TPBC" data-target="#videoModal">
+                                <span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item position-relative banner-item">
+                    <img class="position-absolute w-100 h-100" src="img/carousel-2.jpg" style="object-fit: cover;">
+                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                        <div class="p-3" style="max-width: 900px; width: 50%;">
+                            <h1 class="display-1 font-secondary text-white mt-n3 mb-md-4" style="text-align: left;">
+                                Ngọc Dân</h1>
+                            <div class="display-2 font-secondary text-white mt-n3 mb-md-4">&</div>
+                            <div class="display-1 font-secondary text-white mt-n3 mb-md-4" style="text-align: right;">
+                                Phương Linh</div>
+                            <div class="d-inline-block border-top border-bottom border-light py-3 px-4">
+                                <h3 class="text-uppercase font-weight-normal text-white m-0"
+                                    style="letter-spacing: 2px;">We're getting married</h3>
+                            </div>
+                            <button type="button" class="btn-play mx-auto" data-toggle="modal"
+                                data-src="https://youtu.be/oGiKTQMrqCc" data-target="#videoModal">
+                                <span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item position-relative banner-item">
+                    <img class="position-absolute w-100 h-100" src="img/carousel-3.jpg" style="object-fit: cover;">
+                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                        <div class="p-3" style="max-width: 900px; width: 50%;">
+                            <h1 class="display-1 font-secondary text-white mt-n3 mb-md-4" style="text-align: left;">
+                                Ngọc Dân</h1>
+                            <div class="display-2 font-secondary text-white mt-n3 mb-md-4">&</div>
+                            <div class="display-1 font-secondary text-white mt-n3 mb-md-4" style="text-align: right;">
+                                Phương Linh</div>
+                            <div class="d-inline-block border-top border-bottom border-light py-3 px-4">
+                                <h3 class="text-uppercase font-weight-normal text-white m-0"
+                                    style="letter-spacing: 2px;">We're getting married</h3>
+                            </div>
+                            <button type="button" class="btn-play mx-auto" data-toggle="modal"
+                                data-src="https://youtu.be/oGiKTQMrqCc" data-target="#videoModal">
+                                <span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a class="carousel-control-prev justify-content-start" href="#header-carousel" data-slide="prev">
+                <div class="btn btn-primary px-0" style="width: 68px; height: 68px;">
+                    <span class="carousel-control-prev-icon mt-3"></span>
+                </div>
+            </a>
+            <a class="carousel-control-next justify-content-end" href="#header-carousel" data-slide="next">
+                <div class="btn btn-primary px-0" style="width: 68px; height: 68px;">
+                    <span class="carousel-control-next-icon mt-3"></span>
+                </div>
+            </a>
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+    <!-- Video Modal Start -->
+    <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <!-- 16:9 aspect ratio -->
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/oGiKTQMrqCc?si=bO5GAUhPt6-SPI8p"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Video Modal End -->
+
+
+    <!-- Albums Start -->
+    <!-- Các section album được render từ js/gallery.js (mảng ALBUMS) -->
+    <div id="albums"></div>
+    <!-- Albums End -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white py-5" id="contact" style="margin-top: 90px;">
+        <div class="container text-center">
+            <div class="section-title position-relative text-center mb-0">
+                <h1 class="font-secondary display-3 text-white">Thank You</h1>
+                <i class="far fa-heart text-white"></i>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <div id="music-btn" class="paused">
+        <span class="off">
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="27" fill="#fff" class="bi bi-volume-mute-fill"
+                viewBox="0 0 16 16">
+                <path
+                    d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06zm7.137 2.096a.5.5 0 0 1 0 .708L12.207 8l1.647 1.646a.5.5 0 0 1-.708.708L11.5 8.707l-1.646 1.647a.5.5 0 0 1-.708-.708L10.793 8 9.146 6.354a.5.5 0 1 1 .708-.708L11.5 7.293l1.646-1.647a.5.5 0 0 1 .708 0z">
+                </path>
+            </svg>
+        </span>
+        <span class="on">
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="27" fill="#fff" class="bi bi-volume-up-fill"
+                viewBox="0 0 16 16">
+                <path
+                    d="M11.536 14.01A8.473 8.473 0 0 0 14.026 8a8.473 8.473 0 0 0-2.49-6.01l-.708.707A7.476 7.476 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303l.708.707z">
+                </path>
+                <path
+                    d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.483 5.483 0 0 1 11.025 8a5.483 5.483 0 0 1-1.61 3.89l.706.706z">
+                </path>
+                <path
+                    d="M8.707 11.182A4.486 4.486 0 0 0 10.025 8a4.486 4.486 0 0 0-1.318-3.182L8 5.525A3.489 3.489 0 0 1 9.025 8 3.49 3.49 0 0 1 8 10.475l.707.707zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06z">
+                </path>
+            </svg>
+        </span>
+    </div>
+
+    <audio id="audioPlayer" src="img/music_1.mp4" preload="auto"></audio>
+
+    <!-- Scroll to Bottom -->
+    <i class="fa fa-2x fa-angle-down text-white scroll-to-bottom"></i>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-outline-primary btn-lg-square back-to-top"><i
+            class="fa fa-angle-double-up"></i></a>
+
+
+    <snowfall>
+        <snowflake> <img src="img/leaf.webp" />️ </snowflake>
+        <snowflake> <img src="img/leaf.webp" />️ </snowflake>
+        <snowflake> <img src="img/leaf.webp" />️ </snowflake>
+        <snowflake> <img src="img/leaf.webp" />️ </snowflake>
+        <snowflake> <img src="img/leaf.webp" />️ </snowflake>
+        <snowflake> <img src="img/leaf.webp" />️ </snowflake>
+        <snowflake> <img src="img/leaf.webp" />️ </snowflake>
+        <snowflake> <img src="img/leaf.webp" />️ </snowflake>
+    </snowfall>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="lib/lightbox/js/lightbox.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+</body>
+
+</html>

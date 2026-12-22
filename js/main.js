@@ -9,7 +9,7 @@
             $('.navbar').fadeOut('slow').css('display', 'none');
         }
 
-        if ($(this).scrollTop() > $("#gallery").offset().top) {
+        if ($("#gallery").length && $(this).scrollTop() > $("#gallery").offset().top) {
             $(".section-bg-parallax").addClass("hide");
         } else {
             $(".section-bg-parallax").removeClass("hide");
@@ -19,7 +19,8 @@
 
     // Smooth scrolling on the navbar links
     $(".navbar-nav a").on('click', function (event) {
-        if (this.hash !== "") {
+        // Chỉ smooth-scroll khi link trỏ tới section trên chính trang hiện tại
+        if (this.hash !== "" && this.pathname === location.pathname && $(this.hash).length) {
             event.preventDefault();
 
             $('html, body').animate({
@@ -100,10 +101,11 @@
         `
     });
 
-    document.querySelector("#gallery .gallery-carousel").innerHTML = htmlImages;
+    const homeGallery = document.querySelector("#gallery .gallery-carousel");
+    if (homeGallery) homeGallery.innerHTML = htmlImages;
 
     // Gallery carousel
-    $(".gallery-carousel").owlCarousel({
+    $("#gallery .gallery-carousel").owlCarousel({
         autoplay: false,
         smartSpeed: 1500,
         dots: false,
